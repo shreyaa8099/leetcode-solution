@@ -12,59 +12,39 @@ class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) 
     {
-        ListNode* newNode=new ListNode(-1);
-        ListNode* head=newNode;
+        ListNode* ans=new ListNode(-1);
+        ListNode* temp=ans;
+        if (!l1)
+        return l2;
+        if (!l2)
+        return l1;
         int carry=0;
-        ListNode* h1=l1;
-        ListNode* h2=l2;
-        while (h1!=NULL&&h2!=NULL)
+        while (l1!=NULL&&l2!=NULL)
         {
-            int dat=h1->val+h2->val+carry;
-            if (dat>9)
-            {
-                carry=dat/10;
-                dat=dat%10;
-            }
-            else
-            carry=0;
-            newNode->next=new ListNode(dat);
-            newNode=newNode->next;
-            h1=h1->next;
-            h2=h2->next;
+            int sum=l1->val+l2->val+carry;
+            temp->next=new ListNode(sum%10);
+            carry=sum/10;
+            l1=l1->next;l2=l2->next;
+            temp=temp->next;
         }
-        while (h1!=NULL)
+        while (l1!=NULL)
         {
-            int dat=h1->val+carry;
-            if (dat>9)
-            {
-                carry=dat/10;
-                dat=dat%10;
-            }
-            else
-            carry=0;
-            newNode->next=new ListNode(dat);
-            newNode=newNode->next;
-            h1=h1->next;
+            int sum=l1->val+carry;
+            temp->next=new ListNode(sum%10);
+            carry=sum/10;
+            l1=l1->next; temp=temp->next;
         }
 
-        while (h2!=NULL)
+        while (l2!=NULL)
         {
-            int dat=h2->val+carry;
-            if (dat>9)
-            {
-                carry=dat/10;
-                dat=dat%10;
-            }
-            else
-            carry=0;
-            newNode->next=new ListNode(dat);
-            newNode=newNode->next;
-            h2=h2->next;
+            int sum=l2->val+carry;
+            temp->next=new ListNode(sum%10);
+            carry=sum/10;
+            l2=l2->next; temp=temp->next;
         }
+        if (carry)
+        temp->next=new ListNode(carry);
+        return ans->next;       
 
-
-        if (carry!=0)
-        newNode->next=new ListNode(carry);
-        return head->next;
     }
 };
